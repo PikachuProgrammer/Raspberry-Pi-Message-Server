@@ -41,11 +41,15 @@ class MyTCPHandler(socketserver.BaseRequestHandler):
                 broadcast_message(client,message.decode())
 
             except Exception as e:
-
+                
+                
+                Clients.remove(client)
+                    
                 print(f"Error receiving message from {client_adress}: {e}")
                 break
 
 while True:
-    with socketserver.TCPServer(( "", 9999), MyTCPHandler) as server:
+    with socketserver.ThreadingTCPServer(("", 9999), MyTCPHandler) as server:
+       
         print("Server started on port 9999")
         server.serve_forever()
